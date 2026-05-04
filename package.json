@@ -1,0 +1,8 @@
+{
+  "name": "nextcloud-cave-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "cave-viewer": "git+ssh://forgejo@git.tsaro.io/Riesending/cave-viewer.git"
+  }
+}

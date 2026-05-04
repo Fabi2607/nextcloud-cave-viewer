@@ -23,7 +23,7 @@ class ViewerController extends Controller {
      * @NoAdminRequired
      */
     public function page(): DataDisplayResponse {
-        $distDir = realpath(__DIR__ . '/../../dist');
+        $distDir = realpath(__DIR__ . '/../../node_modules/cave-viewer/dist');
         if ($distDir === false || !file_exists($distDir . '/index.html')) {
             return new DataDisplayResponse(
                 '<p style="font-family:sans-serif;padding:2rem">Cave Viewer bundle not found. '
@@ -59,8 +59,8 @@ class ViewerController extends Controller {
             return new DataDisplayResponse('', Http::STATUS_NOT_FOUND);
         }
 
-        $distAssets = realpath(__DIR__ . '/../../dist/assets');
-        $assetPath  = realpath(__DIR__ . '/../../dist/assets/' . $name);
+        $distAssets = realpath(__DIR__ . '/../../node_modules/cave-viewer/dist/assets');
+        $assetPath  = realpath(__DIR__ . '/../../node_modules/cave-viewer/dist/assets/' . $name);
 
         if ($distAssets === false || $assetPath === false
             || !str_starts_with($assetPath, $distAssets . DIRECTORY_SEPARATOR)
