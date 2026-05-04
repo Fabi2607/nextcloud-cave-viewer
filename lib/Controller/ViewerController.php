@@ -22,9 +22,24 @@ class ViewerController extends Controller {
      * @NoCSRFRequired
      * @NoAdminRequired
      */
+    private function distDir(): string|false {
+        // Packaged install: dist/ sits at the app root.
+        // Dev workflow: dist/ lives inside the npm dependency.
+        foreach ([
+            __DIR__ . '/../../dist',
+            __DIR__ . '/../../node_modules/cave-viewer/dist',
+        ] as $candidate) {
+            $resolved = realpath($candidate);
+            if ($resolved !== false && file_exists($resolved . '/index.html')) {
+                return $resolved;
+            }
+        }
+        return false;
+    }
+
     public function page(): DataDisplayResponse {
-        $distDir = realpath(__DIR__ . '/../../node_modules/cave-viewer/dist');
-        if ($distDir === false || !file_exists($distDir . '/index.html')) {
+        $distDir = $this->distDir();
+        if ($distDir === false) {
             return new DataDisplayResponse(
                 '<p style="font-family:sans-serif;padding:2rem">Cave Viewer bundle not found. '
                 . 'Run <code>npm run build</code> in cave-viewer and copy <code>dist/</code> here.</p>',
@@ -59,8 +74,9 @@ class ViewerController extends Controller {
             return new DataDisplayResponse('', Http::STATUS_NOT_FOUND);
         }
 
-        $distAssets = realpath(__DIR__ . '/../../node_modules/cave-viewer/dist/assets');
-        $assetPath  = realpath(__DIR__ . '/../../node_modules/cave-viewer/dist/assets/' . $name);
+        $base       = $this->distDir();
+        $distAssets = $base !== false ? realpath($base . '/assets') : false;
+        $assetPath  = $base !== false ? realpath($base . '/assets/' . $name) : false;
 
         if ($distAssets === false || $assetPath === false
             || !str_starts_with($assetPath, $distAssets . DIRECTORY_SEPARATOR)
