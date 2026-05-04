@@ -7,8 +7,11 @@ const CaveViewerComponent = defineComponent({
         basename: { type: String, default: 'survey' },
         filename: { type: String },
         mime:     { type: String },
+        active:   { type: Boolean, default: true },
+        loaded:   { type: Boolean, default: false },
     },
-    setup(props) {
+    emits: ['update:loaded'],
+    setup(props, { emit }) {
         const iframeRef = ref(null)
 
         onMounted(async () => {
@@ -38,6 +41,9 @@ const CaveViewerComponent = defineComponent({
                 )
             } catch (err) {
                 console.error('[CaveViewer] Failed to load file:', err)
+            } finally {
+                // Always dismiss the viewer's loading spinner.
+                emit('update:loaded', true)
             }
         })
 
