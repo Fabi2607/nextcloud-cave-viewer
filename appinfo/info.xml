@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>caveviewer</id>
+    <name>Cave Viewer</name>
+    <summary>3D viewer for Survex .3d and Therion .lox cave survey files</summary>
+    <description><![CDATA[Preview Survex (.3d) and Therion (.lox) cave survey files directly in the Nextcloud Files app. Renders an interactive 3D view with depth colouring, layer toggles, and a scale bar.]]></description>
+    <version>1.0.0</version>
+    <licence>AGPL-3.0-or-later</licence>
+    <author mail="fabian.kantereit@googlemail.com">Fabian Kantereit</author>
+    <category>files</category>
+    <bugs>https://github.com/fkantere/cave-viewer/issues</bugs>
+    <dependencies>
+        <nextcloud min-version="28" max-version="30"/>
+    </dependencies>
+</info>
