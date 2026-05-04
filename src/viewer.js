@@ -48,11 +48,10 @@ const CaveViewerComponent = defineComponent({
     },
 })
 
-// Push to the pre-registration queue that NC viewer's init.ts drains
-// synchronously on startup — works regardless of script load order.
-window._oca_viewer_handlers = window._oca_viewer_handlers || []
-window._oca_viewer_handlers.push({
-    id: 'caveviewer',
-    mimes: ['application/x-survex-3d', 'application/x-therion-lox'],
-    component: CaveViewerComponent,
-})
+if (OCA.Viewer) {
+    OCA.Viewer.registerHandler({
+        id: 'caveviewer',
+        mimes: ['application/x-survex-3d', 'application/x-therion-lox'],
+        component: CaveViewerComponent,
+    })
+}
