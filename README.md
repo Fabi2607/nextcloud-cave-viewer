@@ -23,6 +23,10 @@ For Nextcloud 33 to 35 (tested with 35). Unpack `caveviewer.tar.gz` into `custom
 
 `npm update cave-viewer`, then raise `<version>` in `appinfo/info.xml` and build.
 
+## Bugs and changes
+
+Please report bugs [on GitHub](https://github.com/Fabi2607/nextcloud-cave-viewer/issues). The repository there is a copy of [the one on Forgejo](https://git.tsaro.io/Riesending/nextcloud-cave-viewer), which overwrites it: changes are merged on Forgejo.
+
 ## Publishing
 
 In the [Nextcloud app store](https://nextcloudappstore.readthedocs.io/en/latest/developer.html). Once, and by a person, not a program:
