@@ -1,5 +1,20 @@
 # Progress Log
 
+## 2026-12-27 — Works in Nextcloud 35
+
+First live test, against Nextcloud 35 in Docker. The version of May could not work there, so the integration was rewritten:
+
+- **Page refused:** `@NoCSRFRequired` and `@NoAdminRequired` stood above `distDir()` instead of `page()`.
+- **Vue:** Nextcloud's Viewer app is still built with Vue 2; the handler rendered with Vue 3. The app now shows the viewer in a layer of its own and does not depend on the Viewer app.
+- **File types:** the repair steps wrote Nextcloud's config and its own `mimetypelist.js`, through private classes. Survey files are now known by their ending, which needs neither and works at once for files that are there already.
+- **Security policy:** the frame, the script and the walls worker are now allowed explicitly.
+
+New: public links (folder or single file, without an account), progress while loading, messages when a file cannot be fetched, Back closes the viewer, browser tests in `e2e/`.
+
+Measured on this computer: Riesending.lox (120 MB) and Untersberg.lox (123 MB) open in about 1 s from the local container.
+
+If an earlier version was ever installed on a server, uninstall it there first: only its own uninstall step removes the file types it registered.
+
 ## 2026-05-04 — Phase 8: Packaging
 
 Added `Makefile` to `nextcloud-cave-viewer`. `make package` runs `npm install` (which clones cave-viewer via the git dependency and triggers its `prepare` build), copies `dist/` alongside the app source, and produces `build/artifacts/caveviewer.tar.gz` (139 KB). The archive has `caveviewer/` as the top-level directory, ready for manual installation in NC's `apps/` directory.
