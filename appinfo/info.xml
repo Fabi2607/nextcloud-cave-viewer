@@ -5,21 +5,13 @@
     <name>Cave Viewer</name>
     <summary>3D viewer for Survex .3d and Therion .lox cave survey files</summary>
     <description><![CDATA[Preview Survex (.3d) and Therion (.lox) cave survey files directly in the Nextcloud Files app. Renders an interactive 3D view with depth colouring, layer toggles, and a scale bar.]]></description>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author mail="fabian.kantereit@googlemail.com">Fabian Kantereit</author>
     <namespace>CaveViewer</namespace>
     <category>files</category>
     <bugs>https://github.com/fkantere/cave-viewer/issues</bugs>
     <dependencies>
-        <nextcloud min-version="28" max-version="30"/>
+        <nextcloud min-version="33" max-version="35"/>
     </dependencies>
-    <repair-steps>
-        <install>
-            <step>OCA\CaveViewer\Migration\MimeTypeInstall</step>
-        </install>
-        <uninstall>
-            <step>OCA\CaveViewer\Migration\MimeTypeUninstall</step>
-        </uninstall>
-    </repair-steps>
 </info>
