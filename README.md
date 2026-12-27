@@ -23,9 +23,29 @@ For Nextcloud 33 to 35 (tested with 35). Unpack `caveviewer.tar.gz` into `custom
 
 `npm update cave-viewer`, then raise `<version>` in `appinfo/info.xml` and build.
 
+## Publishing
+
+In the [Nextcloud app store](https://nextcloudappstore.readthedocs.io/en/latest/developer.html). Once, and by a person, not a program:
+
+1. An account at https://apps.nextcloud.com with a verified address. The name and address of the account become public with the next step.
+2. “Submit app for review”: the app ID `caveviewer`, this repository, and “Generate key and CSR”. Put the key into `~/.nextcloud/certificates/caveviewer.key`, keep a copy in a safe place, and never commit it: with a new key, all earlier releases are deleted from the store.
+3. When the certificate is approved, put it into `~/.nextcloud/certificates/caveviewer.crt`, and register the app in the store.
+
+For each release:
+
+1. Raise the version in `appinfo/info.xml` and `package.json` (`npm install` brings it into the lock file), describe it in `CHANGELOG.md`, and commit.
+2. `./start.sh`, then `npm test`.
+3. `npm run release` builds, signs and packs `build/release/caveviewer.tar.gz`. It uploads nothing, and says what to enter where.
+
+The screenshots in the store come from `screenshots/` on `main`.
+
 ## How it works
 
 - `src/files.js` adds “Open in Cave Viewer” to Files, for the endings `.3d` and `.lox`.
 - `src/overlay.js` fetches the file, shows the viewer in a frame over Files, and hands it the file by message (“Host API” in cave-viewer's `CLAUDE.md`).
 - `lib/Controller/PageController.php` is the page in that frame. It holds no data, so it is public.
 - `scripts/assemble.mjs` puts the app together from this repository and the built viewer.
+
+## Licence
+
+[AGPL-3.0-or-later](LICENSE), as the app contains parts of Nextcloud’s own packages. The viewer itself, cave-viewer, is under the MIT licence.

@@ -2,11 +2,14 @@
 import { copyFileSync, cpSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { notices } from './notices.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), out = join(root, 'build/caveviewer')
 const dist = join(root, 'node_modules/cave-viewer/dist')
 
 for (const dir of ['appinfo', 'img', 'lib', 'templates']) cpSync(join(root, dir), join(out, dir), { recursive: true })
+for (const file of ['LICENSE', 'CHANGELOG.md', 'SECURITY.md']) copyFileSync(join(root, file), join(out, file))
+writeFileSync(join(out, 'THIRD-PARTY.txt'), notices(root))
 
 const scripts = readdirSync(join(dist, 'assets'))
 if (scripts.length !== 1 || !scripts[0].endsWith('.js')) throw new Error(`Expected the viewer as one script, found: ${scripts.join(', ')}`)
