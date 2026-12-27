@@ -23,7 +23,7 @@ The app only reads surveys and never changes them. They are shown in your browse
     <category>files</category>
     <category>multimedia</category>
     <website>https://cave-viewer.pages.dev</website>
-    <bugs>https://git.tsaro.io/Riesending/nextcloud-cave-viewer/issues</bugs>
+    <bugs>https://github.com/Fabi2607/nextcloud-cave-viewer/issues</bugs>
     <repository type="git">https://git.tsaro.io/Riesending/nextcloud-cave-viewer.git</repository>
     <screenshot>https://git.tsaro.io/Riesending/nextcloud-cave-viewer/raw/branch/main/screenshots/walls.png</screenshot>
     <screenshot>https://git.tsaro.io/Riesending/nextcloud-cave-viewer/raw/branch/main/screenshots/survey.png</screenshot>
