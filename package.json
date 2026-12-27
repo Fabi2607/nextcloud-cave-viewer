@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@nextcloud/files": "^4.2.1",
-    "cave-viewer": "git+ssh://forgejo@git.tsaro.io/Riesending/cave-viewer.git"
+    "cave-viewer": "git+https://git.tsaro.io/Riesending/cave-viewer.git"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

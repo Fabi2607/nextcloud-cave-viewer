@@ -3,7 +3,7 @@
 Opens Survex `.3d` and Therion `.lox` surveys in Nextcloud's Files with a click, in 3D. It also works behind public links, for people without an account. It only reads files.
 
 ```sh
-npm install         # also fetches and builds the viewer (cave-viewer, over SSH)
+npm install         # also fetches and builds the viewer (cave-viewer)
 npm run build       # builds the app into build/caveviewer
 ./start.sh          # a Nextcloud with it, at http://localhost:8089 (Docker): anna/cave-viewer-anna
 npm test            # browser tests against that Nextcloud
@@ -14,6 +14,8 @@ docker rm -f caveviewer-nextcloud && docker volume rm caveviewer-nextcloud   # r
 After another build, reload the page: the container shows `build/caveviewer` as it is.
 
 ## Installing on a server
+
+Every push to `main` and every tag `v…` is built on Forgejo (`.forgejo/workflows/build.yml`); the package is under Actions, in the run's artifacts, as a zip file with `caveviewer.tar.gz` in it.
 
 For Nextcloud 33 to 35 (tested with 35). Unpack `caveviewer.tar.gz` into `custom_apps` (or `apps`), then enable “Cave Viewer” under Apps, or with `occ app:enable caveviewer`.
 
