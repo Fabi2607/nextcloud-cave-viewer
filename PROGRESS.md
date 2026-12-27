@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-12-27 — Build on Forgejo
+
+Added `.forgejo/workflows/build.yml`: installs, builds and uploads `caveviewer.tar.gz`. `cave-viewer` now comes over HTTPS, as in `therion-vscode-plugin`, so the runner needs no key. The browser tests stay local, as they need a Nextcloud.
+
 ## 2026-12-27 — Works in Nextcloud 35
 
 First live test, against Nextcloud 35 in Docker. The version of May could not work there, so the integration was rewritten:
