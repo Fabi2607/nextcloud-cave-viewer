@@ -15,7 +15,8 @@ const complaints = (page) => {
   const out = []
   page.on('pageerror', (e) => out.push(e.message))
   page.on('console', (m) => {
-    if (/preview-service-worker/.test(m.text())) return // Nextcloud's own, on public pages
+    // Nextcloud's own on public pages, and Firefox saying which of two equal rules about frames it follows.
+    if (/preview-service-worker|Ignoring .x-frame-options/.test(m.text())) return
     if (/Content.Security.Policy|cave-viewer:/i.test(m.text())) out.push(m.text())
   })
   return out
