@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/assemble.mjs",
     "package": "npm run build && tar -czf build/caveviewer.tar.gz -C build caveviewer",
     "release": "node scripts/release.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:scripts": "node --test scripts/publish.test.mjs"
   },
   "dependencies": {
     "@nextcloud/files": "^4.2.1",
